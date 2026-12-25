@@ -1,13 +1,25 @@
 name: Build AppForge APK
 
 on:
-  workflow_dispatch:
   push:
     branches: [ main ]
+    paths:
+      - "app forge/**"
+      - ".github/workflows/build-apk.yml"
+  pull_request:
+    branches: [ main ]
+    paths:
+      - "app forge/**"
+      - ".github/workflows/build-apk.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
 
     steps:
       - name: Checkout repository
@@ -17,20 +29,33 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
+          cache: gradle
 
-      - name: Build Debug APK
+      - name: Set up Gradle 8.7
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+
+      - name: Verify Android project files
         working-directory: "app forge"
         run: |
-          chmod +x ./gradlew || true
-          if [ -f ./gradlew ]; then
-            ./gradlew assembleDebug
-          else
-            gradle assembleDebug
-          fi
+          test -f settings.gradle
+          test -f build.gradle
+          test -f app/build.gradle
+          test -f app/src/main/AndroidManifest.xml
+          test -f app/src/main/assets/www/index.html
+          test -f app/src/main/assets/www/app.js
+          test -f app/src/main/assets/www/style.css
 
-      - name: Upload APK Artifact
+      - name: Build debug APK
+        working-directory: "app forge"
+        run: gradle --no-daemon --stacktrace assembleDebug
+
+      - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: AppForge-debug-apk
           path: "app forge/app/build/outputs/apk/debug/*.apk"
+          if-no-files-found: error
+          retention-days: 14
