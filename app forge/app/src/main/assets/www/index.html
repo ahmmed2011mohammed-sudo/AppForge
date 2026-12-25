@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10131d"><title>AppForge Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark">✦</div><div><b>AppForge</b><small>STUDIO</small></div></div>
+    <button class="new-project" id="newProject">＋ مشروع جديد</button>
+    <div class="side-label">مساحة العمل</div>
+    <button class="side-link active">▦ <span>المحرر</span></button>
+    <button class="side-link" id="showProjects">◫ <span>مشاريعي</span></button>
+    <div class="side-bottom"><div class="status-dot"></div><span id="connectionText">جاري فحص الاتصال...</span></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb"><span>مساحة العمل</span><b>/</b><strong id="projectName">مشروعي الأول</strong></div>
+      <div class="top-actions">
+        <button class="btn ghost" id="saveBtn">حفظ</button>
+        <button class="btn ghost" id="downloadBtn">تنزيل الملفات</button>
+        <button class="btn primary" id="previewBtn">▶ معاينة التطبيق</button>
+      </div>
+    </header>
+
+    <section class="welcome">
+      <div><div class="eyebrow">من الفكرة إلى التطبيق</div><h1>ابنِ فكرتك. <span>وشاهدها تعمل.</span></h1>
+      <p>اكتب طلبك للذكاء الاصطناعي، عدّل الكود بنفسك، وشاهد النتيجة مباشرة.</p></div>
+      <div class="sparkle">✳</div>
+    </section>
+
+    <section class="workspace">
+      <div class="editor-column">
+        <div class="panel-head"><div><span class="live-dot"></span><b>محرر الأكواد</b><small>تحرير مباشر</small></div><button class="mini-btn" id="resetCode">إعادة المثال</button></div>
+        <div class="tabs">
+          <button class="tab active" data-file="html"><i class="html-icon">H</i> HTML</button>
+          <button class="tab" data-file="css"><i class="css-icon">C</i> CSS</button>
+          <button class="tab" data-file="js"><i class="js-icon">J</i> JavaScript</button>
+        </div>
+        <div class="code-wrap"><div class="line-numbers" id="lineNumbers">1</div><textarea id="codeEditor" spellcheck="false" aria-label="محرر الكود"></textarea></div>
+        <div class="editor-foot"><span id="fileInfo">HTML · 0 سطر</span><span>يتم الحفظ على جهازك</span></div>
+      </div>
+
+      <div class="preview-column">
+        <div class="panel-head"><div><b>المعاينة الحية</b><small>Live preview</small></div><button class="mini-btn" id="refreshPreview">↻ تحديث</button></div>
+        <div class="preview-toolbar"><span class="window-dots"><i></i><i></i><i></i></span><span class="preview-url">localhost / preview</span><button id="deviceToggle" title="تغيير حجم المعاينة">▯</button></div>
+        <div class="preview-stage"><iframe id="previewFrame" title="معاينة التطبيق" sandbox="allow-scripts allow-forms"></iframe></div>
+        <div class="preview-foot"><span><i class="status-dot"></i> المعاينة محلية</span><span id="previewState">جاهزة</span></div>
+      </div>
+    </section>
+
+    <section class="ai-panel">
+      <div class="ai-heading"><div class="ai-avatar">✦</div><div><b>مساعد AppForge الذكي</b><small>حوّل وصفك إلى تطبيق قابل للتعديل</small></div><span class="ai-tag">AI BUILDER</span></div>
+      <div class="prompt-row"><textarea id="aiPrompt" rows="2" placeholder="مثال: اعمل تطبيق مهام يومية بتصميم عصري، إضافة وحذف المهام وحفظها..."></textarea><button class="generate-btn" id="generateBtn"><span>✦</span> أنشئ / عدّل التطبيق</button></div>
+      <div class="ai-hint"><span>جرّب:</span><button class="suggestion">اعمل صفحة هبوط لمتجر إلكتروني</button><button class="suggestion">أضف الوضع الليلي</button><button class="suggestion">حسّن شكل التطبيق للموبايل</button></div>
+      <div id="aiMessage" class="ai-message" role="status">اكتب فكرتك واضغط «أنشئ / عدّل التطبيق». يلزم إعداد مفتاح مزود الذكاء الاصطناعي لتفعيل التوليد.</div>
+    </section>
+    <footer>AppForge Studio <span>•</span> اصنع شيئًا رائعًا اليوم</footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
